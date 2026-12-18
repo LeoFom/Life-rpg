@@ -54,6 +54,8 @@ struct CharacterView: View {
                 }
             }
             .padding(16)
+            .frame(maxWidth: LifeLayout.contentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
         .navigationTitle("tab.character")
         .lifeScreen()

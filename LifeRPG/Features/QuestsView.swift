@@ -6,36 +6,38 @@ struct QuestRow: View {
     let onToggle: @MainActor () -> Void
 
     var body: some View {
-        LifeCard {
-            HStack(spacing: 12) {
-                Button {
-                    onToggle()
-                } label: {
+        Button {
+            onToggle()
+        } label: {
+            LifeCard {
+                HStack(spacing: 12) {
                     Image(systemName: quest.isCompleted ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 28))
                         .foregroundStyle(LifeTheme.accent)
                         .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel(Text(LocalizedStringKey(quest.isCompleted ? "quest.undo" : "quest.complete")))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(quest.title).font(.headline)
-                    if !quest.detailText.isEmpty {
-                        Text(quest.detailText)
-                            .font(.subheadline)
-                            .foregroundStyle(LifeTheme.textSecondary)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(quest.title).font(.headline)
+                        if !quest.detailText.isEmpty {
+                            Text(quest.detailText)
+                                .font(.subheadline)
+                                .foregroundStyle(LifeTheme.textSecondary)
+                        }
+                        if let due = quest.dueAt {
+                            Text(due, style: .date)
+                                .font(.caption)
+                                .foregroundStyle(LifeTheme.textSecondary)
+                        }
                     }
-                    if let due = quest.dueAt {
-                        Text(due, style: .date)
-                            .font(.caption)
-                            .foregroundStyle(LifeTheme.textSecondary)
-                    }
+                    Spacer(minLength: 4)
+                    Text("+\(RewardPolicyV1.questXP(quest.difficulty))")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(LifeTheme.accent)
                 }
-                Spacer(minLength: 4)
-                Text("+\(RewardPolicyV1.questXP(quest.difficulty))")
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(LifeTheme.accent)
             }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(quest.title) + Text(", ") + Text(LocalizedStringKey(quest.isCompleted ? "quest.undo" : "quest.complete")))
     }
 }
 
@@ -57,8 +59,12 @@ struct QuestsView: View {
                     LifeCard {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("quest.empty").foregroundStyle(LifeTheme.textSecondary)
-                            Button("quest.add") { showingNewQuest = true }
-                                .foregroundStyle(LifeTheme.accent)
+                            Button { showingNewQuest = true } label: {
+                                Text("quest.add")
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .foregroundStyle(LifeTheme.accent)
                         }
                     }
                 } else {
@@ -73,6 +79,8 @@ struct QuestsView: View {
                 }
             }
             .padding(16)
+            .frame(maxWidth: LifeLayout.contentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
         .navigationTitle("tab.quests")
         .toolbar {
@@ -114,6 +122,8 @@ struct QuestsView: View {
 }
 
 struct QuestForm: View {
+    private enum Field: Hashable { case title, detail }
+
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
@@ -121,21 +131,36 @@ struct QuestForm: View {
     @State private var difficulty: QuestDifficulty = .normal
     @State private var errorText = ""
     @State private var showError = false
+    @FocusState private var focusedField: Field?
 
     var body: some View {
         NavigationStack {
             Form {
                 TextField("quest.title", text: $title)
+                    .focused($focusedField, equals: .title)
+                    .submitLabel(.next)
+                    .onSubmit { focusedField = .detail }
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
                 TextField("quest.detail", text: $detail, axis: .vertical)
+                    .focused($focusedField, equals: .detail)
+                    .lineLimit(2...5)
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
                 Picker("quest.difficulty", selection: $difficulty) {
                     ForEach(QuestDifficulty.allCases) { option in
                         Text(LocalizedStringKey(option.titleKey)).tag(option)
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("quest.new")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("common.cancel") { dismiss() } }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") { focusedField = nil }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("common.save") {
                         do {

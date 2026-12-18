@@ -29,14 +29,19 @@ struct PathView: View {
                                 .foregroundStyle(LifeTheme.accent)
                         }
                     }
+                    .contentShape(RoundedRectangle(cornerRadius: 16))
                 }
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         Text("path.goals").font(.title3.bold())
                         Spacer()
-                        Button("path.addGoal") { showingGoal = true }
-                            .foregroundStyle(LifeTheme.accent)
+                        Button { showingGoal = true } label: {
+                            Text("path.addGoal")
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .foregroundStyle(LifeTheme.accent)
                     }
                     let active = goals.filter { !$0.isArchived }.sorted { $0.createdAt < $1.createdAt }
                     if active.isEmpty {
@@ -68,6 +73,8 @@ struct PathView: View {
                 }
             }
             .padding(16)
+            .frame(maxWidth: LifeLayout.contentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
         .navigationTitle("tab.path")
         .sheet(isPresented: $showingVision) { VisionForm(profile: profile) }
@@ -83,6 +90,7 @@ private struct VisionForm: View {
     @State private var text: String
     @State private var errorText = ""
     @State private var showError = false
+    @FocusState private var isEditing: Bool
 
     init(profile: LocalProfile) {
         self.profile = profile
@@ -91,17 +99,29 @@ private struct VisionForm: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("path.visionPrompt").foregroundStyle(LifeTheme.textSecondary)
-                TextEditor(text: $text)
-                    .scrollContentBackground(.hidden)
-                    .padding(12)
-                    .background(LifeTheme.surfaceRaised, in: RoundedRectangle(cornerRadius: 12))
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("path.visionPrompt").foregroundStyle(LifeTheme.textSecondary)
+                    TextEditor(text: $text)
+                        .scrollContentBackground(.hidden)
+                        .focused($isEditing)
+                        .frame(minHeight: 180)
+                        .padding(12)
+                        .background(LifeTheme.surfaceRaised, in: RoundedRectangle(cornerRadius: 12))
+                        .contentShape(Rectangle())
+                }
+                .padding(16)
+                .frame(maxWidth: LifeLayout.contentMaxWidth)
+                .frame(maxWidth: .infinity)
             }
-            .padding(16)
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("path.editVision")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("common.cancel") { dismiss() } }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") { isEditing = false }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("common.save") {
                         do {
@@ -123,6 +143,8 @@ private struct VisionForm: View {
 }
 
 private struct GoalForm: View {
+    private enum Field: Hashable { case title, motivation, outcome }
+
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
@@ -130,17 +152,36 @@ private struct GoalForm: View {
     @State private var outcome = ""
     @State private var errorText = ""
     @State private var showError = false
+    @FocusState private var focusedField: Field?
 
     var body: some View {
         NavigationStack {
             Form {
                 TextField("path.goalTitle", text: $title)
+                    .focused($focusedField, equals: .title)
+                    .submitLabel(.next)
+                    .onSubmit { focusedField = .motivation }
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
                 TextField("path.motivation", text: $motivation, axis: .vertical)
+                    .focused($focusedField, equals: .motivation)
+                    .lineLimit(2...5)
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
                 TextField("path.outcome", text: $outcome, axis: .vertical)
+                    .focused($focusedField, equals: .outcome)
+                    .lineLimit(2...5)
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("path.addGoal")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("common.cancel") { dismiss() } }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("common.done") { focusedField = nil }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("common.save") {
                         do {

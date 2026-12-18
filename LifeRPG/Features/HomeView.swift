@@ -35,16 +35,24 @@ struct HomeView: View {
                     HStack {
                         Text("home.priorities").font(.title3.bold())
                         Spacer()
-                        Button("home.allQuests", action: showQuests)
-                            .foregroundStyle(LifeTheme.accent)
+                        Button(action: showQuests) {
+                            Text("home.allQuests")
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .foregroundStyle(LifeTheme.accent)
                     }
                     if priorities.isEmpty {
                         LifeCard {
                             VStack(alignment: .leading, spacing: 12) {
                                 Text("home.noQuests")
                                     .foregroundStyle(LifeTheme.textSecondary)
-                                Button("quest.add") { showingNewQuest = true }
-                                    .foregroundStyle(LifeTheme.accent)
+                                Button { showingNewQuest = true } label: {
+                                    Text("quest.add")
+                                        .frame(minHeight: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .foregroundStyle(LifeTheme.accent)
                             }
                         }
                     } else {
@@ -67,12 +75,15 @@ struct HomeView: View {
                                 }
                             }
                         }
+                        .contentShape(RoundedRectangle(cornerRadius: 16))
                     }
                     .buttonStyle(.plain)
                 }
                 PrimaryAction(title: "quest.add") { showingNewQuest = true }
             }
             .padding(16)
+            .frame(maxWidth: LifeLayout.contentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
         .navigationTitle("tab.home")
         .sheet(isPresented: $showingNewQuest) { QuestForm() }
