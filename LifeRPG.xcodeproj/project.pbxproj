@@ -1,0 +1,325 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		0000000000000000000000C8 /* LifeRPGApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000064 /* LifeRPGApp.swift */;
+		};
+		0000000000000000000000C9 /* Models.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000065 /* Models.swift */;
+		};
+		0000000000000000000000CA /* Progression.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000066 /* Progression.swift */;
+		};
+		0000000000000000000000CB /* LocalStore.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000067 /* LocalStore.swift */;
+		};
+		0000000000000000000000CC /* Theme.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000068 /* Theme.swift */;
+		};
+		0000000000000000000000CD /* OnboardingView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000069 /* OnboardingView.swift */;
+		};
+		0000000000000000000000CE /* HomeView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000006A /* HomeView.swift */;
+		};
+		0000000000000000000000CF /* QuestsView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000006B /* QuestsView.swift */;
+		};
+		0000000000000000000000D0 /* CharacterView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000006C /* CharacterView.swift */;
+		};
+		0000000000000000000000D1 /* PathView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000006D /* PathView.swift */;
+		};
+		0000000000000000000000D2 /* Localizable.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000006E /* Localizable.xcstrings */;
+		};
+		000000000000000000000064 /* LifeRPGApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LifeRPGApp.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000065 /* Models.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Models.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000066 /* Progression.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Progression.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000067 /* LocalStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LocalStore.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000068 /* Theme.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Theme.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000069 /* OnboardingView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = OnboardingView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000006A /* HomeView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HomeView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000006B /* QuestsView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = QuestsView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000006C /* CharacterView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CharacterView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000006D /* PathView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PathView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000006E /* Localizable.xcstrings */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json.xcstrings;
+			path = Localizable.xcstrings;
+			sourceTree = "<group>";
+		};
+		000000000000000000000078 /* LifeRPG.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = LifeRPG.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000194 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000012C /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000012D /* LifeRPG */,
+				000000000000000000000132 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000000012D /* LifeRPG */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000012E /* App */,
+				00000000000000000000012F /* Core */,
+				000000000000000000000130 /* Features */,
+				000000000000000000000131 /* Resources */,
+			);
+			path = LifeRPG;
+			sourceTree = "<group>";
+		};
+		00000000000000000000012E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000064 /* LifeRPGApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		00000000000000000000012F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000065 /* Models.swift */,
+				000000000000000000000066 /* Progression.swift */,
+				000000000000000000000067 /* LocalStore.swift */,
+				000000000000000000000068 /* Theme.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		000000000000000000000130 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000069 /* OnboardingView.swift */,
+				00000000000000000000006A /* HomeView.swift */,
+				00000000000000000000006B /* QuestsView.swift */,
+				00000000000000000000006C /* CharacterView.swift */,
+				00000000000000000000006D /* PathView.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		000000000000000000000131 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000006E /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		000000000000000000000132 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000078 /* LifeRPG.app */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000191 /* LifeRPG */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000001F5 /* Build configuration list for PBXNativeTarget "LifeRPG" */;
+			buildPhases = (
+				000000000000000000000192 /* Sources */,
+				000000000000000000000194 /* Frameworks */,
+				000000000000000000000193 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = LifeRPG;
+			productName = LifeRPG;
+			productReference = 000000000000000000000078 /* LifeRPG.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000190 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = { 000000000000000000000191 = { CreatedOnToolsVersion = 15.0; }; };
+			};
+			buildConfigurationList = 0000000000000000000001F4 /* Build configuration list for PBXProject "LifeRPG" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, ru, uk, Base);
+			mainGroup = 00000000000000000000012C;
+			productRefGroup = 000000000000000000000132 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (000000000000000000000191 /* LifeRPG */);
+		};
+		000000000000000000000193 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (0000000000000000000000D2 /* Localizable.xcstrings in Resources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000192 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000C8 /* LifeRPGApp.swift in Sources */,
+				0000000000000000000000C9 /* Models.swift in Sources */,
+				0000000000000000000000CA /* Progression.swift in Sources */,
+				0000000000000000000000CB /* LocalStore.swift in Sources */,
+				0000000000000000000000CC /* Theme.swift in Sources */,
+				0000000000000000000000CD /* OnboardingView.swift in Sources */,
+				0000000000000000000000CE /* HomeView.swift in Sources */,
+				0000000000000000000000CF /* QuestsView.swift in Sources */,
+				0000000000000000000000D0 /* CharacterView.swift in Sources */,
+				0000000000000000000000D1 /* PathView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000001FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		0000000000000000000001FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		000000000000000000000200 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Life RPG";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.LifeRPG;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+			};
+			name = Debug;
+		};
+		000000000000000000000201 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Life RPG";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.LifeRPG;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+			};
+			name = Release;
+		};
+		0000000000000000000001F4 /* Build configuration list for PBXProject "LifeRPG" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (0000000000000000000001FE /* Debug */, 0000000000000000000001FF /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000001F5 /* Build configuration list for PBXNativeTarget "LifeRPG" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000200 /* Debug */, 000000000000000000000201 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 000000000000000000000190 /* Project object */;
+}

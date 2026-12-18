@@ -1,0 +1,17 @@
+.DS_Store
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.ipa
+*.dSYM/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.lifergbackup
+*.xcarchive/
+.env
+.env.*
+!.env.example
