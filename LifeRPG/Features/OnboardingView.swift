@@ -10,6 +10,7 @@ struct OnboardingView: View {
     @State private var firstQuest = ""
     @State private var errorText = ""
     @State private var showError = false
+    @FocusState private var isEditing: Bool
 
     init(profile: LocalProfile?) {
         self.profile = profile
@@ -19,23 +20,42 @@ struct OnboardingView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            Text("\(min(step + 1, 5)) / 5")
-                .font(.subheadline)
-                .foregroundStyle(LifeTheme.textSecondary)
-            Spacer(minLength: 16)
-            switch step {
-            case 0: introduction
-            case 1: heroName
-            case 2: summit
-            case 3: firstAction
-            default: welcome
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Text("\(min(step + 1, 5)) / 5")
+                    .font(.subheadline)
+                    .foregroundStyle(LifeTheme.textSecondary)
+                switch step {
+                case 0: introduction
+                case 1: heroName
+                case 2: summit
+                case 3: firstAction
+                default: welcome
+                }
             }
-            Spacer(minLength: 16)
-            actionArea
+            .padding(20)
+            .frame(maxWidth: LifeLayout.contentMaxWidth, alignment: .leading)
+            .frame(maxWidth: .infinity)
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 8) {
+                if isEditing {
+                    Button { isEditing = false } label: {
+                        Text("common.done")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .trailing)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+                actionArea
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .frame(maxWidth: LifeLayout.contentMaxWidth)
+            .frame(maxWidth: .infinity)
+            .background(LifeTheme.background)
+        }
         .lifeScreen()
         .alert("common.error", isPresented: $showError) {
             Button("common.ok", role: .cancel) { }
@@ -63,8 +83,13 @@ struct OnboardingView: View {
             TextField("onboarding.hero.placeholder", text: $name)
                 .textContentType(.nickname)
                 .textInputAutocapitalization(.words)
+                .submitLabel(.done)
+                .focused($isEditing)
+                .onSubmit { isEditing = false }
                 .padding(16)
+                .frame(minHeight: 52)
                 .background(LifeTheme.surfaceRaised, in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(Rectangle())
         }
     }
 
@@ -74,9 +99,11 @@ struct OnboardingView: View {
             Text("onboarding.summit.body").foregroundStyle(LifeTheme.textSecondary)
             TextEditor(text: $vision)
                 .scrollContentBackground(.hidden)
-                .frame(minHeight: 180)
+                .focused($isEditing)
+                .frame(minHeight: 160)
                 .padding(12)
                 .background(LifeTheme.surfaceRaised, in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(Rectangle())
             Text("onboarding.summit.optional")
                 .font(.footnote)
                 .foregroundStyle(LifeTheme.textSecondary)
@@ -88,8 +115,13 @@ struct OnboardingView: View {
             Text("onboarding.quest.title").font(.largeTitle.bold())
             Text("onboarding.quest.body").foregroundStyle(LifeTheme.textSecondary)
             TextField("onboarding.quest.placeholder", text: $firstQuest)
+                .submitLabel(.done)
+                .focused($isEditing)
+                .onSubmit { isEditing = false }
                 .padding(16)
+                .frame(minHeight: 52)
                 .background(LifeTheme.surfaceRaised, in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(Rectangle())
         }
     }
 
@@ -142,7 +174,10 @@ struct OnboardingView: View {
 
     @MainActor
     private func perform(_ work: @MainActor () throws -> Void) {
-        do { try work() }
+        do {
+            try work()
+            isEditing = false
+        }
         catch {
             errorText = error.localizedDescription
             showError = true

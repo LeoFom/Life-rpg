@@ -1,5 +1,9 @@
 import SwiftUI
 
+enum LifeLayout {
+    static let contentMaxWidth: CGFloat = 600
+}
+
 enum LifeTheme {
     static let background = Color(red: 16/255, green: 20/255, blue: 24/255)
     static let surface = Color(red: 23/255, green: 29/255, blue: 35/255)
@@ -38,6 +42,7 @@ struct PrimaryAction: View {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 52)
+                .contentShape(RoundedRectangle(cornerRadius: 14))
         }
         .buttonStyle(.plain)
         .foregroundStyle(LifeTheme.onAccent)
