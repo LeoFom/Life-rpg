@@ -9,8 +9,10 @@ enum LifeSchemaV1: VersionedSchema {
 }
 
 enum LifeMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [LifeSchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    static var schemas: [any VersionedSchema.Type] { [LifeSchemaV1.self, LifeSchemaV2.self] }
+    static var stages: [MigrationStage] {
+        [.lightweight(fromVersion: LifeSchemaV1.self, toVersion: LifeSchemaV2.self)]
+    }
 }
 
 @Model

@@ -7,24 +7,30 @@ struct HomeView: View {
     let showPath: () -> Void
 
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.timeZone) private var timeZone
     @Query private var quests: [Quest]
+    @Query private var occurrences: [QuestOccurrence]
     @Query private var goals: [Goal]
     @Query private var events: [RewardEvent]
     @State private var showingNewQuest = false
     @State private var notice: String?
     @State private var errorText = ""
     @State private var showError = false
+    @State private var todayKey = LocalDay.key(for: .now, in: .current)
 
     private var wallet: Wallet { Wallet(events: events) }
     private var progress: LevelProgress {
         LevelCurve.progress(totalXP: wallet.totalXP, summitConfirmed: profile.summitConfirmedAt != nil)
     }
-    private var priorities: [Quest] {
-        Array(quests.filter { !$0.isCompleted }
-            .sorted { a, b in
-                if a.priority != b.priority { return a.priority > b.priority }
-                return (a.dueAt ?? .distantFuture) < (b.dueAt ?? .distantFuture)
-            }.prefix(3))
+    private var priorities: [TodayQuest] {
+        let singles = quests.filter { !$0.isCompleted }.map { TodayQuest.oneOff($0) }
+        let repeating = occurrences.filter { $0.localDay == todayKey && !$0.isCompleted }
+            .map { TodayQuest.recurring($0) }
+        return Array((singles + repeating).sorted { a, b in
+            if a.priority != b.priority { return a.priority > b.priority }
+            return a.sortDate < b.sortDate
+        }.prefix(3))
     }
 
     var body: some View {
@@ -56,8 +62,13 @@ struct HomeView: View {
                             }
                         }
                     } else {
-                        ForEach(priorities) { quest in
-                            QuestRow(quest: quest) { complete(quest) }
+                        ForEach(priorities) { item in
+                            switch item {
+                            case .oneOff(let quest):
+                                QuestRow(quest: quest) { complete(quest) }
+                            case .recurring(let occurrence):
+                                RecurringQuestRow(occurrence: occurrence) { complete(occurrence) }
+                            }
                         }
                     }
                 }
@@ -86,6 +97,13 @@ struct HomeView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("tab.home")
+        .task(id: scenePhase) { @MainActor in
+            guard scenePhase == .active else { return }
+            while !Task.isCancelled {
+                refreshRecurring()
+                try? await Task.sleep(for: .seconds(60))
+            }
+        }
         .sheet(isPresented: $showingNewQuest) { QuestForm() }
         .alert("common.error", isPresented: $showError) {
             Button("common.ok", role: .cancel) { }
@@ -152,6 +170,31 @@ struct HomeView: View {
                 notice = "+\(grant.xp) EXP · +\(grant.gold) Gold"
                 if grant.wasCapped { notice = "\(notice ?? "") · \(String(localized: "quest.dailyCap"))" }
             }
+        } catch {
+            errorText = error.localizedDescription
+            showError = true
+        }
+    }
+
+    @MainActor
+    private func complete(_ occurrence: QuestOccurrence) {
+        do {
+            if let grant = try LocalStore(context: context).completeOccurrence(occurrence, zone: timeZone) {
+                notice = "+\(grant.xp) EXP · +\(grant.gold) Gold"
+                if grant.wasCapped { notice = "\(notice ?? "") · \(String(localized: "quest.dailyCap"))" }
+            }
+        } catch {
+            errorText = error.localizedDescription
+            showError = true
+        }
+    }
+
+    @MainActor
+    private func refreshRecurring() {
+        do {
+            let now = Date.now
+            try LocalStore(context: context).ensureOccurrences(on: now, zone: timeZone)
+            todayKey = LocalDay.key(for: now, in: timeZone)
         } catch {
             errorText = error.localizedDescription
             showError = true

@@ -5,6 +5,7 @@ struct CharacterView: View {
     let profile: LocalProfile
     @Query private var events: [RewardEvent]
     @Query private var quests: [Quest]
+    @Query private var occurrences: [QuestOccurrence]
 
     private var wallet: Wallet { Wallet(events: events) }
     private var progress: LevelProgress {
@@ -48,7 +49,7 @@ struct CharacterView: View {
                 LifeCard {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("character.journey").font(.headline)
-                        (Text("character.completed") + Text(" \(quests.filter(\.isCompleted).count)"))
+                        (Text("character.completed") + Text(" \(quests.filter(\.isCompleted).count + occurrences.filter(\.isCompleted).count)"))
                             .foregroundStyle(LifeTheme.textSecondary)
                     }
                 }

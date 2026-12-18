@@ -18,6 +18,15 @@
 		0000000000000000000000D0 /* CharacterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* CharacterView.swift */; };
 		0000000000000000000000D1 /* PathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006D /* PathView.swift */; };
 		0000000000000000000000D2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* Localizable.xcstrings */; };
+		0000000000000000000000D3 /* LifeSchemaV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006F /* LifeSchemaV2.swift */; };
+		0000000000000000000000D4 /* QuestRepeatRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* QuestRepeatRule.swift */; };
+		0000000000000000000000D5 /* QuestTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000071 /* QuestTemplate.swift */; };
+		0000000000000000000000D6 /* QuestOccurrence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000072 /* QuestOccurrence.swift */; };
+		0000000000000000000000D7 /* RecurringQuestSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000073 /* RecurringQuestSchedule.swift */; };
+		0000000000000000000000D8 /* TodayQuest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000074 /* TodayQuest.swift */; };
+		0000000000000000000000D9 /* RecurringQuestRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000075 /* RecurringQuestRow.swift */; };
+		0000000000000000000000DA /* QuestRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000076 /* QuestRow.swift */; };
+		0000000000000000000000DB /* QuestForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000077 /* QuestForm.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +41,15 @@
 		00000000000000000000006C /* CharacterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterView.swift; sourceTree = "<group>"; };
 		00000000000000000000006D /* PathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathView.swift; sourceTree = "<group>"; };
 		00000000000000000000006E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		00000000000000000000006F /* LifeSchemaV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeSchemaV2.swift; sourceTree = "<group>"; };
+		000000000000000000000070 /* QuestRepeatRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestRepeatRule.swift; sourceTree = "<group>"; };
+		000000000000000000000071 /* QuestTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestTemplate.swift; sourceTree = "<group>"; };
+		000000000000000000000072 /* QuestOccurrence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestOccurrence.swift; sourceTree = "<group>"; };
+		000000000000000000000073 /* RecurringQuestSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurringQuestSchedule.swift; sourceTree = "<group>"; };
+		000000000000000000000074 /* TodayQuest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayQuest.swift; sourceTree = "<group>"; };
+		000000000000000000000075 /* RecurringQuestRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurringQuestRow.swift; sourceTree = "<group>"; };
+		000000000000000000000076 /* QuestRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestRow.swift; sourceTree = "<group>"; };
+		000000000000000000000077 /* QuestForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestForm.swift; sourceTree = "<group>"; };
 		000000000000000000000078 /* LifeRPG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LifeRPG.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -80,6 +98,11 @@
 				000000000000000000000066 /* Progression.swift */,
 				000000000000000000000067 /* LocalStore.swift */,
 				000000000000000000000068 /* Theme.swift */,
+				00000000000000000000006F /* LifeSchemaV2.swift */,
+				000000000000000000000070 /* QuestRepeatRule.swift */,
+				000000000000000000000071 /* QuestTemplate.swift */,
+				000000000000000000000072 /* QuestOccurrence.swift */,
+				000000000000000000000073 /* RecurringQuestSchedule.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -92,6 +115,10 @@
 				00000000000000000000006B /* QuestsView.swift */,
 				00000000000000000000006C /* CharacterView.swift */,
 				00000000000000000000006D /* PathView.swift */,
+				000000000000000000000074 /* TodayQuest.swift */,
+				000000000000000000000075 /* RecurringQuestRow.swift */,
+				000000000000000000000076 /* QuestRow.swift */,
+				000000000000000000000077 /* QuestForm.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -191,6 +218,15 @@
 				0000000000000000000000CF /* QuestsView.swift in Sources */,
 				0000000000000000000000D0 /* CharacterView.swift in Sources */,
 				0000000000000000000000D1 /* PathView.swift in Sources */,
+				0000000000000000000000D3 /* LifeSchemaV2.swift in Sources */,
+				0000000000000000000000D4 /* QuestRepeatRule.swift in Sources */,
+				0000000000000000000000D5 /* QuestTemplate.swift in Sources */,
+				0000000000000000000000D6 /* QuestOccurrence.swift in Sources */,
+				0000000000000000000000D7 /* RecurringQuestSchedule.swift in Sources */,
+				0000000000000000000000D8 /* TodayQuest.swift in Sources */,
+				0000000000000000000000D9 /* RecurringQuestRow.swift in Sources */,
+				0000000000000000000000DA /* QuestRow.swift in Sources */,
+				0000000000000000000000DB /* QuestForm.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

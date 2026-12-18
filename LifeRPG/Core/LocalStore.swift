@@ -6,6 +6,8 @@ enum StoreFailure: LocalizedError {
     case emptyTitle
     case missingProfile
     case missingReward
+    case emptyWeekdays
+    case invalidRepeatRule
 
     var errorDescription: String? {
         switch self {
@@ -13,6 +15,8 @@ enum StoreFailure: LocalizedError {
         case .emptyTitle: "Enter a title."
         case .missingProfile: "The local profile is unavailable."
         case .missingReward: "The original reward could not be found."
+        case .emptyWeekdays: String(localized: "quest.chooseDays")
+        case .invalidRepeatRule: String(localized: "quest.invalidSchedule")
         }
     }
 }
@@ -134,6 +138,113 @@ struct LocalStore {
             quest.isCompleted = false
             quest.completedAt = nil
             quest.lastRewardKey = nil
+        }
+    }
+
+    func createRecurringTemplate(title: String, detail: String, difficulty: QuestDifficulty,
+                                 repeatRule: QuestRepeatRule, weekdays: Set<Int>,
+                                 now: Date = .now, zone: TimeZone = .current) throws {
+        let clean = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { throw StoreFailure.emptyTitle }
+        guard repeatRule != .once else { throw StoreFailure.invalidRepeatRule }
+        guard repeatRule != .weekdays || !weekdays.isEmpty else { throw StoreFailure.emptyWeekdays }
+        let day = LocalDay.key(for: now, in: zone)
+        let template = QuestTemplate(title: clean,
+            detailText: detail.trimmingCharacters(in: .whitespacesAndNewlines),
+            difficulty: difficulty, priority: 0, repeatRule: repeatRule,
+            weekdaysMask: RecurringQuestSchedule.mask(for: weekdays), startLocalDay: day, now: now)
+        try commit {
+            context.insert(template)
+            if RecurringQuestSchedule.matches(template, on: now, in: zone) {
+                context.insert(QuestOccurrence(template: template, localDay: day,
+                    timeZoneID: zone.identifier, now: now))
+            }
+        }
+    }
+
+    func updateRecurringTemplate(_ template: QuestTemplate, title: String, detail: String,
+                                 difficulty: QuestDifficulty, repeatRule: QuestRepeatRule,
+                                 weekdays: Set<Int>, now: Date = .now) throws {
+        let clean = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { throw StoreFailure.emptyTitle }
+        guard repeatRule != .once else { throw StoreFailure.invalidRepeatRule }
+        guard repeatRule != .weekdays || !weekdays.isEmpty else { throw StoreFailure.emptyWeekdays }
+        try commit {
+            template.title = clean
+            template.detailText = detail.trimmingCharacters(in: .whitespacesAndNewlines)
+            template.difficultyRaw = difficulty.rawValue
+            template.repeatRuleRaw = repeatRule.rawValue
+            template.weekdaysMask = RecurringQuestSchedule.mask(for: weekdays)
+            template.updatedAt = now
+        }
+    }
+
+    func archiveRecurringTemplate(_ template: QuestTemplate, now: Date = .now) throws {
+        try commit {
+            template.isArchived = true
+            template.updatedAt = now
+        }
+    }
+
+    func ensureOccurrences(on date: Date = .now, zone: TimeZone = .current) throws {
+        let day = LocalDay.key(for: date, in: zone)
+        let templates = try context.fetch(FetchDescriptor<QuestTemplate>())
+        let existing = try context.fetch(FetchDescriptor<QuestOccurrence>())
+        let keys = Set(existing.map(\.occurrenceKey))
+        let due = templates.filter {
+            RecurringQuestSchedule.matches($0, on: date, in: zone)
+                && !keys.contains("repeat:\($0.id.uuidString):\(day)")
+        }
+        guard !due.isEmpty else { return }
+        try commit {
+            for template in due {
+                context.insert(QuestOccurrence(template: template, localDay: day,
+                    timeZoneID: zone.identifier, now: date))
+            }
+        }
+    }
+
+    func completeOccurrence(_ occurrence: QuestOccurrence, now: Date = .now,
+                            zone: TimeZone = .current) throws -> RewardGrant? {
+        guard !occurrence.isCompleted else { return nil }
+        let sourceKey = "occurrence:\(occurrence.id.uuidString):\(occurrence.completionNumber + 1)"
+        let events = try context.fetch(FetchDescriptor<RewardEvent>())
+        guard !events.contains(where: { $0.sourceKey == sourceKey }) else { return nil }
+        let day = LocalDay.key(for: now, in: zone)
+        let used = events.filter { $0.localDay == day && ($0.kind == "quest" || $0.kind == "questUndo") }
+            .reduce(0) { $0 + $1.xpDelta }
+        let base = RewardPolicyV1.questXP(occurrence.difficulty)
+        let award = min(base, max(0, RewardPolicyV1.dailyQuestCap - used))
+        let gold = RewardPolicyV1.gold(forAwardedXP: award)
+        try commit {
+            occurrence.isCompleted = true
+            occurrence.completedAt = now
+            occurrence.completionNumber += 1
+            occurrence.lastRewardKey = sourceKey
+            context.insert(RewardEvent(sourceKey: sourceKey, kind: "quest", occurredAt: now,
+                localDay: day, timeZoneID: zone.identifier, ruleVersion: RewardPolicyV1.version,
+                xpDelta: award, goldDelta: gold, questID: occurrence.id))
+        }
+        return RewardGrant(xp: award, gold: gold, wasCapped: award < base)
+    }
+
+    func undoOccurrence(_ occurrence: QuestOccurrence, now: Date = .now) throws {
+        guard occurrence.isCompleted, let sourceKey = occurrence.lastRewardKey else { return }
+        let events = try context.fetch(FetchDescriptor<RewardEvent>())
+        guard let original = events.first(where: { $0.sourceKey == sourceKey }) else {
+            throw StoreFailure.missingReward
+        }
+        let undoKey = "undo:\(sourceKey)"
+        try commit {
+            if !events.contains(where: { $0.sourceKey == undoKey }) {
+                context.insert(RewardEvent(sourceKey: undoKey, kind: "questUndo", occurredAt: now,
+                    localDay: original.localDay, timeZoneID: original.timeZoneID,
+                    ruleVersion: original.ruleVersion, xpDelta: -original.xpDelta,
+                    goldDelta: -original.goldDelta, questID: occurrence.id))
+            }
+            occurrence.isCompleted = false
+            occurrence.completedAt = nil
+            occurrence.lastRewardKey = nil
         }
     }
 
