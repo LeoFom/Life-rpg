@@ -3,12 +3,14 @@ import SwiftData
 
 struct QuestRow: View {
     let quest: Quest
-    let onToggle: () -> Void
+    let onToggle: @MainActor () -> Void
 
     var body: some View {
         LifeCard {
             HStack(spacing: 12) {
-                Button(action: onToggle) {
+                Button {
+                    onToggle()
+                } label: {
                     Image(systemName: quest.isCompleted ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 28))
                         .foregroundStyle(LifeTheme.accent)
@@ -95,6 +97,7 @@ struct QuestsView: View {
         .lifeScreen()
     }
 
+    @MainActor
     private func toggle(_ quest: Quest) {
         do {
             let store = LocalStore(context: context)

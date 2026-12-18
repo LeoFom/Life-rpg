@@ -29,10 +29,12 @@ struct LifeCard<Content: View>: View {
 
 struct PrimaryAction: View {
     let title: LocalizedStringKey
-    let action: () -> Void
+    let action: @MainActor () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button {
+            action()
+        } label: {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 52)

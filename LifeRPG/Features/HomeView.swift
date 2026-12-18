@@ -134,6 +134,7 @@ struct HomeView: View {
         )
     }
 
+    @MainActor
     private func complete(_ quest: Quest) {
         do {
             if let grant = try LocalStore(context: context).completeQuest(quest) {
