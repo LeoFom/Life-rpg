@@ -27,6 +27,14 @@
 		0000000000000000000000D9 /* RecurringQuestRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000075 /* RecurringQuestRow.swift */; };
 		0000000000000000000000DA /* QuestRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000076 /* QuestRow.swift */; };
 		0000000000000000000000DB /* QuestForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000077 /* QuestForm.swift */; };
+		0000000000000000000000DC /* LifeSchemaV3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000079 /* LifeSchemaV3.swift */; };
+		0000000000000000000000DD /* Milestone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007A /* Milestone.swift */; };
+		0000000000000000000000DE /* GoalProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007B /* GoalProgress.swift */; };
+		0000000000000000000000DF /* VisionForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007C /* VisionForm.swift */; };
+		0000000000000000000000E0 /* GoalForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007D /* GoalForm.swift */; };
+		0000000000000000000000E1 /* MilestoneForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007E /* MilestoneForm.swift */; };
+		0000000000000000000000E2 /* MilestoneRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007F /* MilestoneRow.swift */; };
+		0000000000000000000000E3 /* GoalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000080 /* GoalDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +58,14 @@
 		000000000000000000000075 /* RecurringQuestRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurringQuestRow.swift; sourceTree = "<group>"; };
 		000000000000000000000076 /* QuestRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestRow.swift; sourceTree = "<group>"; };
 		000000000000000000000077 /* QuestForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestForm.swift; sourceTree = "<group>"; };
+		000000000000000000000079 /* LifeSchemaV3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeSchemaV3.swift; sourceTree = "<group>"; };
+		00000000000000000000007A /* Milestone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Milestone.swift; sourceTree = "<group>"; };
+		00000000000000000000007B /* GoalProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalProgress.swift; sourceTree = "<group>"; };
+		00000000000000000000007C /* VisionForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionForm.swift; sourceTree = "<group>"; };
+		00000000000000000000007D /* GoalForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalForm.swift; sourceTree = "<group>"; };
+		00000000000000000000007E /* MilestoneForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestoneForm.swift; sourceTree = "<group>"; };
+		00000000000000000000007F /* MilestoneRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestoneRow.swift; sourceTree = "<group>"; };
+		000000000000000000000080 /* GoalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailView.swift; sourceTree = "<group>"; };
 		000000000000000000000078 /* LifeRPG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LifeRPG.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -103,6 +119,9 @@
 				000000000000000000000071 /* QuestTemplate.swift */,
 				000000000000000000000072 /* QuestOccurrence.swift */,
 				000000000000000000000073 /* RecurringQuestSchedule.swift */,
+				000000000000000000000079 /* LifeSchemaV3.swift */,
+				00000000000000000000007A /* Milestone.swift */,
+				00000000000000000000007B /* GoalProgress.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -119,6 +138,11 @@
 				000000000000000000000075 /* RecurringQuestRow.swift */,
 				000000000000000000000076 /* QuestRow.swift */,
 				000000000000000000000077 /* QuestForm.swift */,
+				00000000000000000000007C /* VisionForm.swift */,
+				00000000000000000000007D /* GoalForm.swift */,
+				00000000000000000000007E /* MilestoneForm.swift */,
+				00000000000000000000007F /* MilestoneRow.swift */,
+				000000000000000000000080 /* GoalDetailView.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -227,6 +251,14 @@
 				0000000000000000000000D9 /* RecurringQuestRow.swift in Sources */,
 				0000000000000000000000DA /* QuestRow.swift in Sources */,
 				0000000000000000000000DB /* QuestForm.swift in Sources */,
+				0000000000000000000000DC /* LifeSchemaV3.swift in Sources */,
+				0000000000000000000000DD /* Milestone.swift in Sources */,
+				0000000000000000000000DE /* GoalProgress.swift in Sources */,
+				0000000000000000000000DF /* VisionForm.swift in Sources */,
+				0000000000000000000000E0 /* GoalForm.swift in Sources */,
+				0000000000000000000000E1 /* MilestoneForm.swift in Sources */,
+				0000000000000000000000E2 /* MilestoneRow.swift in Sources */,
+				0000000000000000000000E3 /* GoalDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

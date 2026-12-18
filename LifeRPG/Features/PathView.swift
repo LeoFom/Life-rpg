@@ -4,13 +4,22 @@ import SwiftData
 struct PathView: View {
     let profile: LocalProfile
     @Query private var goals: [Goal]
+    @Query private var milestones: [Milestone]
     @Query private var revisions: [VisionRevision]
     @State private var showingVision = false
     @State private var showingGoal = false
 
+    private var activeGoals: [Goal] {
+        goals.filter { !$0.isArchived }.sorted { $0.createdAt < $1.createdAt }
+    }
+
+    private var archivedGoals: [Goal] {
+        goals.filter(\.isArchived).sorted { $0.createdAt < $1.createdAt }
+    }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            LazyVStack(alignment: .leading, spacing: 24) {
                 Button { showingVision = true } label: {
                     LifeCard {
                         VStack(alignment: .leading, spacing: 12) {
@@ -32,6 +41,7 @@ struct PathView: View {
                     .contentShape(RoundedRectangle(cornerRadius: 16))
                 }
                 .buttonStyle(.plain)
+
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         Text("path.goals").font(.title3.bold())
@@ -43,29 +53,23 @@ struct PathView: View {
                         }
                         .foregroundStyle(LifeTheme.accent)
                     }
-                    let active = goals.filter { !$0.isArchived }.sorted { $0.createdAt < $1.createdAt }
-                    if active.isEmpty {
+                    if activeGoals.isEmpty {
                         LifeCard {
                             Text("path.noGoals")
                                 .foregroundStyle(LifeTheme.textSecondary)
                         }
                     } else {
-                        ForEach(active) { goal in
-                            LifeCard {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    Text(goal.title).font(.headline)
-                                    if !goal.motivation.isEmpty {
-                                        Text(goal.motivation).foregroundStyle(LifeTheme.textSecondary)
-                                    }
-                                    if !goal.outcome.isEmpty {
-                                        Text(goal.outcome).font(.subheadline)
-                                            .foregroundStyle(LifeTheme.textSecondary)
-                                    }
-                                }
-                            }
-                        }
+                        ForEach(activeGoals) { goal in goalLink(goal) }
                     }
                 }
+
+                if !archivedGoals.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("path.archivedGoals").font(.title3.bold())
+                        ForEach(archivedGoals) { goal in goalLink(goal) }
+                    }
+                }
+
                 if !revisions.isEmpty {
                     (Text("path.revisions") + Text(" \(revisions.count)"))
                         .font(.footnote)
@@ -77,127 +81,51 @@ struct PathView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("tab.path")
+        .navigationDestination(for: UUID.self) { goalID in
+            if let goal = goals.first(where: { $0.id == goalID }) {
+                GoalDetailView(goal: goal)
+            } else {
+                Text("path.goalUnavailable")
+                    .foregroundStyle(LifeTheme.textSecondary)
+            }
+        }
         .sheet(isPresented: $showingVision) { VisionForm(profile: profile) }
         .sheet(isPresented: $showingGoal) { GoalForm() }
         .lifeScreen()
     }
-}
 
-private struct VisionForm: View {
-    let profile: LocalProfile
-    @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
-    @State private var text: String
-    @State private var errorText = ""
-    @State private var showError = false
-    @FocusState private var isEditing: Bool
-
-    init(profile: LocalProfile) {
-        self.profile = profile
-        _text = State(initialValue: profile.visionText)
-    }
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("path.visionPrompt").foregroundStyle(LifeTheme.textSecondary)
-                    TextEditor(text: $text)
-                        .scrollContentBackground(.hidden)
-                        .focused($isEditing)
-                        .frame(minHeight: 180)
-                        .padding(12)
-                        .background(LifeTheme.surfaceRaised, in: RoundedRectangle(cornerRadius: 12))
-                        .contentShape(Rectangle())
-                }
-                .padding(16)
-                .frame(maxWidth: LifeLayout.contentMaxWidth)
-                .frame(maxWidth: .infinity)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("path.editVision")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("common.cancel") { dismiss() } }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("common.done") { isEditing = false }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("common.save") {
-                        do {
-                            try LocalStore(context: context).saveVision(text, for: profile)
-                            dismiss()
-                        } catch {
-                            errorText = error.localizedDescription
-                            showError = true
-                        }
+    private func goalLink(_ goal: Goal) -> some View {
+        let progress = GoalProgress(goalID: goal.id, milestones: milestones)
+        return NavigationLink(value: goal.id) {
+            LifeCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(goal.title).font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.bold())
+                            .foregroundStyle(LifeTheme.textSecondary)
+                    }
+                    if !goal.motivation.isEmpty {
+                        Text(goal.motivation).foregroundStyle(LifeTheme.textSecondary)
+                    }
+                    if !goal.outcome.isEmpty {
+                        Text(goal.outcome).font(.subheadline)
+                            .foregroundStyle(LifeTheme.textSecondary)
+                    }
+                    if progress.total > 0 {
+                        ProgressView(value: progress.fraction)
+                            .tint(LifeTheme.accent)
+                            .accessibilityLabel(Text("path.goalProgress"))
+                            .accessibilityValue("\(progress.completed) / \(progress.total)")
+                        Text("\(progress.completed) / \(progress.total)")
+                            .font(.footnote.monospacedDigit())
+                            .foregroundStyle(LifeTheme.textSecondary)
                     }
                 }
             }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
         }
-        .alert("common.error", isPresented: $showError) {
-            Button("common.ok", role: .cancel) { }
-        } message: { Text(errorText) }
-        .lifeScreen()
-    }
-}
-
-private struct GoalForm: View {
-    private enum Field: Hashable { case title, motivation, outcome }
-
-    @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
-    @State private var title = ""
-    @State private var motivation = ""
-    @State private var outcome = ""
-    @State private var errorText = ""
-    @State private var showError = false
-    @FocusState private var focusedField: Field?
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                TextField("path.goalTitle", text: $title)
-                    .focused($focusedField, equals: .title)
-                    .submitLabel(.next)
-                    .onSubmit { focusedField = .motivation }
-                    .frame(minHeight: 48)
-                    .contentShape(Rectangle())
-                TextField("path.motivation", text: $motivation, axis: .vertical)
-                    .focused($focusedField, equals: .motivation)
-                    .lineLimit(2...5)
-                    .frame(minHeight: 48)
-                    .contentShape(Rectangle())
-                TextField("path.outcome", text: $outcome, axis: .vertical)
-                    .focused($focusedField, equals: .outcome)
-                    .lineLimit(2...5)
-                    .frame(minHeight: 48)
-                    .contentShape(Rectangle())
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("path.addGoal")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("common.cancel") { dismiss() } }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("common.done") { focusedField = nil }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("common.save") {
-                        do {
-                            try LocalStore(context: context).createGoal(title: title, motivation: motivation, outcome: outcome)
-                            dismiss()
-                        } catch {
-                            errorText = error.localizedDescription
-                            showError = true
-                        }
-                    }
-                }
-            }
-        }
-        .alert("common.error", isPresented: $showError) {
-            Button("common.ok", role: .cancel) { }
-        } message: { Text(errorText) }
-        .lifeScreen()
+        .buttonStyle(.plain)
     }
 }

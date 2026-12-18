@@ -6,7 +6,7 @@ struct LifeRPGApp: App {
     private let container: ModelContainer?
 
     init() {
-        let schema = Schema(versionedSchema: LifeSchemaV2.self)
+        let schema = Schema(versionedSchema: LifeSchemaV3.self)
         container = try? ModelContainer(for: schema, migrationPlan: LifeMigrationPlan.self, configurations: [])
         container?.mainContext.autosaveEnabled = false
     }

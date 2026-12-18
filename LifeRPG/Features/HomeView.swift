@@ -12,6 +12,7 @@ struct HomeView: View {
     @Query private var quests: [Quest]
     @Query private var occurrences: [QuestOccurrence]
     @Query private var goals: [Goal]
+    @Query private var milestones: [Milestone]
     @Query private var events: [RewardEvent]
     @State private var showingNewQuest = false
     @State private var notice: String?
@@ -73,6 +74,7 @@ struct HomeView: View {
                     }
                 }
                 if let goal = goals.first(where: { !$0.isArchived }) {
+                    let goalProgress = GoalProgress(goalID: goal.id, milestones: milestones)
                     Button(action: showPath) {
                         LifeCard {
                             VStack(alignment: .leading, spacing: 8) {
@@ -82,6 +84,15 @@ struct HomeView: View {
                                 Text(goal.title).font(.headline)
                                 if !goal.outcome.isEmpty {
                                     Text(goal.outcome).font(.subheadline)
+                                        .foregroundStyle(LifeTheme.textSecondary)
+                                }
+                                if goalProgress.total > 0 {
+                                    ProgressView(value: goalProgress.fraction)
+                                        .tint(LifeTheme.accent)
+                                        .accessibilityLabel(Text("path.goalProgress"))
+                                        .accessibilityValue("\(goalProgress.completed) / \(goalProgress.total)")
+                                    Text("\(goalProgress.completed) / \(goalProgress.total)")
+                                        .font(.footnote.monospacedDigit())
                                         .foregroundStyle(LifeTheme.textSecondary)
                                 }
                             }

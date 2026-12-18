@@ -254,7 +254,59 @@ struct LocalStore {
         try commit { context.insert(Goal(title: clean, motivation: motivation, outcome: outcome)) }
     }
 
+    func updateGoal(_ goal: Goal, title: String, motivation: String, outcome: String) throws {
+        let clean = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { throw StoreFailure.emptyTitle }
+        try commit {
+            goal.title = clean
+            goal.motivation = motivation.trimmingCharacters(in: .whitespacesAndNewlines)
+            goal.outcome = outcome.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+    }
+
     func archiveGoal(_ goal: Goal) throws {
         try commit { goal.isArchived = true }
+    }
+
+    func restoreGoal(_ goal: Goal) throws {
+        try commit { goal.isArchived = false }
+    }
+
+    func createMilestone(for goal: Goal, title: String, now: Date = .now) throws {
+        let clean = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { throw StoreFailure.emptyTitle }
+        try commit { context.insert(Milestone(goalID: goal.id, title: clean, now: now)) }
+    }
+
+    func updateMilestone(_ milestone: Milestone, title: String, now: Date = .now) throws {
+        let clean = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { throw StoreFailure.emptyTitle }
+        try commit {
+            milestone.title = clean
+            milestone.updatedAt = now
+        }
+    }
+
+    func toggleMilestone(_ milestone: Milestone, now: Date = .now) throws {
+        guard !milestone.isArchived else { return }
+        try commit {
+            milestone.isCompleted.toggle()
+            milestone.completedAt = milestone.isCompleted ? now : nil
+            milestone.updatedAt = now
+        }
+    }
+
+    func archiveMilestone(_ milestone: Milestone, now: Date = .now) throws {
+        try commit {
+            milestone.isArchived = true
+            milestone.updatedAt = now
+        }
+    }
+
+    func restoreMilestone(_ milestone: Milestone, now: Date = .now) throws {
+        try commit {
+            milestone.isArchived = false
+            milestone.updatedAt = now
+        }
     }
 }
