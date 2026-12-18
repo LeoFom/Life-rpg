@@ -140,7 +140,8 @@ struct OnboardingView: View {
         }
     }
 
-    private func perform(_ work: () throws -> Void) {
+    @MainActor
+    private func perform(_ work: @MainActor () throws -> Void) {
         do { try work() }
         catch {
             errorText = error.localizedDescription
